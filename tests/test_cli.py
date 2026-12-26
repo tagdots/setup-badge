@@ -72,19 +72,24 @@ class TestCreateBadgeDict:
 
 
 class TestCheckUserInputs:
-    def test_valid_inputs(self):
+    @patch("setup_badge.cli.apilgtm.evaluate_url", return_value=True)
+    def test_valid_inputs(self, mock_evaluate_url):
         result = check_user_inputs(["flat"], "flat", "https://example.com", "fff", "000")
         assert result is True
+        mock_evaluate_url.assert_called_once_with("https://example.com")
 
-    def test_invalid_style(self):
+    @patch("setup_badge.cli.apilgtm.evaluate_url", return_value=True)
+    def test_invalid_style(self, mock_evaluate_url):
         result = check_user_inputs(["flat"], "invalid", "https://example.com", "fff", "000")
         assert result is False
 
-    def test_invalid_label_color(self):
+    @patch("setup_badge.cli.apilgtm.evaluate_url", return_value=True)
+    def test_invalid_label_color(self, mock_evaluate_url):
         result = check_user_inputs(["flat"], "flat", "https://example.com", "invalid", "000")
         assert result is False
 
-    def test_invalid_message_color(self):
+    @patch("setup_badge.cli.apilgtm.evaluate_url", return_value=True)
+    def test_invalid_message_color(self, mock_evaluate_url):
         result = check_user_inputs(["flat"], "flat", "https://example.com", "fff", "not-a-color")
         assert result is False
 
